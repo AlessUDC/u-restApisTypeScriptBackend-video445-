@@ -118,6 +118,11 @@ router.get('/:id',
  * 
  */
 router.post('/',
+    (req, res, next) => {
+        console.log('--- POST /api/products RECIBIDO ---')
+        console.log(req.body)
+        next()
+    },
     // Validación
     body('name')
         .notEmpty().withMessage('El nombre del producto no puede ir vacío'),
@@ -217,7 +222,7 @@ router.put('/:id',
  *              description: Product Not Found
  * 
  */
-router.patch('/:id', 
+router.patch('/:id',
     param('id').isInt().withMessage('ID no válido'),
     handleInputErrors,
     updateAvailability
@@ -250,7 +255,7 @@ router.patch('/:id',
  *          404:
  *              description: Product Not Found
  */
-router.delete('/:id', 
+router.delete('/:id',
     param('id').isInt().withMessage('ID no válido'),
     handleInputErrors,
     deleteProduct

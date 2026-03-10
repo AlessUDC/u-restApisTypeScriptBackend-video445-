@@ -1,30 +1,47 @@
-import express from  'express'
+import express from 'express'
 import router from './router'
 import db from './config/db'
 import colors from 'colors'
 import swaggerUi from 'swagger-ui-express'
-import swaggerSpec, {swaggerUiOptions} from './config/swagger'
+import swaggerSpec, { swaggerUiOptions } from './config/swagger'
+import cors, { CorsOptions } from 'cors'
+import morgan from 'morgan'
 
 // Conectar a la base de datos
 export async function connectDB() {
     try {
         await db.authenticate()
         db.sync()
-        // Para hacer los test, se comentan los console.log
-        // console.log(colors.magenta('Conexión exitosa a la BD'))
+        console.log(colors.magenta('Conexión exitosa a la BD'))
     } catch (error) {
         // console.log(error)
-        console.log( colors.red.bold('Hubo un error al conectar a la BD'))
+        console.log(colors.red.bold('Hubo un error al conectar a la BD'))
     }
 }
 connectDB()
 
-// Instancia de axios
+
+// Instancia de express
 const server = express()
+
+// Configurar CORS
+const corsOptions: CorsOptions = {
+    origin: function (origin, callback) {
+        console.log(origin)
+        if (origin === process.env.FRONTEND_URL) {
+            console.log('Permitir...')
+            callback(null, true)
+        } else {
+            callback(new Error('Error de CORS'))
+        }
+    }
+}
+server.use(cors(corsOptions))
 
 // Leer los datos de formularios
 server.use(express.json())
 
+server.use(morgan('dev'))
 server.use('/api/products', router)
 
 // Docs
