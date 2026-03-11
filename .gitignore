@@ -1,5 +1,7 @@
 # Dependencias
 node_modules/
+package-lock.json
+.DS_Store
 
 # Archivos compilados
 dist/
