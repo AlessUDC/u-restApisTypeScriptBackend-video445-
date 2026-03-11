@@ -10,7 +10,9 @@
         "resolveJsonModule": true,
         "outDir": "./dist",
         "rootDir": "./src",
-        "lib": ["esnext"],
+        "lib": [
+            "esnext"
+        ],
         "sourceMap": true,
         "declaration": true,
         "experimentalDecorators": true,
@@ -20,6 +22,7 @@
         "src/**/*.ts"
     ],
     "exclude": [
-        "node_modules"
+        "node_modules",
+        "src/**/*.test.ts"
     ]
 }
